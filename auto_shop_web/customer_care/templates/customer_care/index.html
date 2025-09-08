@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ngara Auto Spares AI Assistant</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'customer_care/style.css' %}">
+</head>
+<body>
+    <h1>Ngara Auto Spares AI Assistant</h1>
+    <div id="chatbox"></div>
+    <input id="input" type="text" placeholder="Ask about parts, prices, or shop info...">
+    <button onclick="sendQuery()">Send</button>
+
+    <script>
+        async function sendQuery() {
+            const input = document.getElementById('input').value;
+            const chatbox = document.getElementById('chatbox');
+            chatbox.innerHTML += `<p><b>You:</b> ${input}</p>`;
+            const response = await fetch('{% url "customer_care:handle_query" %}', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ query: input })
+            });
+            const data = await response.json();
+            chatbox.innerHTML += `<p><b>Agent:</b> ${data.response}</p>`;
+            chatbox.scrollTop = chatbox.scrollHeight;
+            document.getElementById('input').value = '';
+        }
+
+        document.getElementById('input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendQuery();
+        });
+    </script>
+</body>
+</html>

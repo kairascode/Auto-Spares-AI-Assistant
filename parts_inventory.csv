@@ -1,0 +1,7 @@
+part_id,brand,part_name,category,price_kes,stock,location
+1,Toyota,Brake Pad,Brakes,4500,50,Ngara
+2,Toyota,Oil Filter,Engine,1200,100,Ngara
+3,Honda,Air Filter,Engine,1500,75,Ngara
+4,Honda,Spark Plug,Electrical,800,200,Ngara
+5,Nissan,Alternator,Electrical,18000,10,Ngara
+6,Nissan,Shock Absorber,Suspension,6500,30,Ngara
