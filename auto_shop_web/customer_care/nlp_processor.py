@@ -3,6 +3,7 @@ import spacy
 from nltk.tokenize import word_tokenize
 from nltk.corpus import wordnet
 nltk.download('punkt_tab')
+spacy.load('en_core_web_sm')
 
 class NLPProcessor:
     def __init__(self):
